@@ -1,0 +1,384 @@
+:root {
+    --neon-blue: #00f3ff;
+    --neon-pink: #bc13fe;
+    --neon-green: #0aff0a;
+    --neon-red: #ff003c;
+    --bg-dark: #050505;
+    --card-bg: #1a1a1a;
+    --text-primary: #ffffff;
+    --font-orbitron: 'Orbitron', sans-serif;
+    --font-rajdhani: 'Rajdhani', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-rajdhani);
+    background-color: var(--bg-dark);
+    /* Subtle grid background */
+    background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+/* Optional: Background Glow spot */
+body::before {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60vw;
+    height: 60vh;
+    background: radial-gradient(circle, rgba(188, 19, 254, 0.15) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    width: 95%;
+    max-width: 900px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 
+                0 0 10px rgba(0, 243, 255, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-family: var(--font-orbitron);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 2.5rem;
+}
+
+.neon-text {
+    color: var(--text-primary);
+    text-shadow: 
+        0 0 5px var(--neon-blue),
+        0 0 10px var(--neon-blue),
+        0 0 20px var(--neon-blue);
+    animation: flicker 3s infinite alternate;
+}
+
+/* Stats Dashboard */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+@media (min-width: 768px) {
+    .controls {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.scoreboard {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.score-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-family: var(--font-orbitron);
+    color: var(--neon-blue);
+    box-shadow: 0 0 5px rgba(0, 243, 255, 0.1);
+    min-width: 100px;
+    text-align: center;
+}
+
+.score-box span {
+    color: var(--text-primary);
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+#bestBadge {
+    border-color: var(--neon-pink);
+    color: var(--neon-pink);
+    box-shadow: 0 0 5px rgba(188, 19, 254, 0.1);
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.neon-btn {
+    background: transparent;
+    color: var(--neon-blue);
+    border: 2px solid var(--neon-blue);
+    padding: 10px 25px;
+    font-family: var(--font-orbitron);
+    font-size: 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+    border-radius: 5px;
+}
+
+.neon-btn:hover {
+    background: var(--neon-blue);
+    color: var(--bg-dark);
+    box-shadow: 
+        0 0 10px var(--neon-blue),
+        0 0 40px var(--neon-blue);
+}
+
+#restartBtn, #resetBtn {
+    border-color: var(--neon-pink);
+    color: var(--neon-pink);
+}
+
+#restartBtn:hover, #resetBtn:hover {
+    background: var(--neon-pink);
+    color: var(--bg-dark);
+    box-shadow: 
+        0 0 10px var(--neon-pink),
+        0 0 40px var(--neon-pink);
+}
+
+/* Game Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    padding: 10px;
+    perspective: 1000px;
+}
+
+/* Card Styling */
+.card {
+    position: relative;
+    padding-top: 100%; /* Aspect ratio 1:1 */
+    cursor: pointer;
+    transform-style: preserve-3d;
+}
+
+.card .inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.card.flipped .inner {
+    transform: rotateY(180deg);
+}
+
+.card .front,
+.card .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-family: var(--font-orbitron);
+    font-weight: bold;
+    border: 2px solid transparent;
+}
+
+/* Front is the "Hidden" state (Back of the card visually) based on logic */
+/* Logic says: .front is what we see first. Wait, let's check script.js logic */
+/* Script says:
+   createCard:
+     front.textContent = "" (matches "hidden" state visually)
+     back.textContent = value (matches "revealed" state)
+   displayValue:
+     card.classList.add('flipped') -> reveals back
+   
+   So:
+   .front (DOM) = Geometric/Logo design (Visual Back of card)
+   .back (DOM) = Number/Value (Visual Front of card)
+*/
+
+.card .front {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+    border-color: var(--neon-blue);
+    box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+/* Optional pattern for card back */
+.card .front::before {
+    content: '?';
+    color: rgba(0, 243, 255, 0.5);
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+.card .back {
+    background: linear-gradient(135deg, #2a0a2a 0%, #1a051a 100%);
+    border-color: var(--neon-pink);
+    color: var(--text-primary);
+    transform: rotateY(180deg);
+    text-shadow: 0 0 10px var(--neon-pink);
+    box-shadow: inset 0 0 15px rgba(188, 19, 254, 0.3);
+}
+
+/* Matched State */
+.card.matched .inner {
+    animation: matchPulse 1s ease-out forwards;
+}
+
+.card.matched .back {
+    border-color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green);
+    box-shadow: inset 0 0 15px rgba(10, 255, 10, 0.3), 0 0 20px rgba(10, 255, 10, 0.4);
+}
+
+/* Mismatch Animation */
+.card.mismatch .inner {
+    animation: shake 0.5s;
+    border-color: var(--neon-red);
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+}
+
+.overlay.visible {
+    display: flex;
+}
+
+.overlay-content {
+    background: #111;
+    border: 2px solid var(--neon-blue);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(0, 243, 255, 0.3);
+    animation: slideIn 0.5s ease-out;
+}
+
+.overlay h2 {
+    font-family: var(--font-orbitron);
+    font-size: 3rem;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* Animations */
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        text-shadow: 
+            0 0 5px var(--neon-blue),
+            0 0 10px var(--neon-blue),
+            0 0 20px var(--neon-blue);
+    }
+    20%, 24%, 55% {
+        opacity: 0.5;
+        text-shadow: none;
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) rotateY(180deg); }
+    25% { transform: translateX(-10px) rotateY(180deg); }
+    75% { transform: translateX(10px) rotateY(180deg); }
+}
+
+@keyframes matchPulse {
+    0% { transform: scale(1) rotateY(180deg); }
+    50% { transform: scale(1.1) rotateY(180deg); }
+    100% { transform: scale(1) rotateY(180deg); }
+}
+
+@keyframes scorePulse {
+    0% { transform: scale(1); color: var(--neon-blue); }
+    50% { transform: scale(1.3); color: var(--neon-pink); text-shadow: 0 0 15px var(--neon-pink); }
+    100% { transform: scale(1); color: var(--neon-blue); }
+}
+
+.pulse {
+    animation: scorePulse 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Flower Rain Animation */
+.flower {
+    position: fixed;
+    top: -50px;
+    font-size: 2rem;
+    z-index: 1000;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Responsive Grid */
+@media(max-width: 800px) {
+    .board {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .container {
+        padding: 15px;
+    }
+}
+
+@media(max-width: 500px) {
+    .board {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+}

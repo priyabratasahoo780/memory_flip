@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Memory Flip Card Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div class="video-bg">
+        <!-- Optional: Add a video background here if user wants, for now we use CSS gradients -->
+    </div>
+    <div class="container">
+        <h1>🃏 <span class="neon-text">Memory Flip</span></h1>
+
+        <div class="controls">
+            <div class="scoreboard">
+                <div class="score-box">Score: <span id="score">0</span></div>
+                <div class="score-box" id="highScoreBadge">High Score: <span id="highScore">0</span></div>
+                <div class="score-box">Moves: <span id="moves">0</span></div>
+                <div class="score-box">Time: <span id="timeLeft">60</span></div>
+            </div>
+
+            <div class="buttons">
+                <button id="startBtn" class="neon-btn">Start</button>
+                <button id="restartBtn" class="neon-btn">Restart</button>
+                <button id="resetBtn" class="neon-btn">Reset</button>
+            </div>
+        </div>
+
+        <div class="board" id="board"></div>
+
+        <div id="countdownOverlay" class="overlay">
+            <div class="overlay-content">
+                <h2>Game Over</h2>
+                <button class="neon-btn" onclick="location.reload()">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
